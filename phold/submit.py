@@ -194,7 +194,7 @@ if __name__ == "__main__":
   print("parameters: ", parameters)
   for ((width, height, node_count, rank_count, thread_count), (event_density, ring_size, time_to_run, small_payload, large_payload, large_event_fraction, imbalance_factor, component_size)) in parameters:
     output_file = f"{args.name}_{node_count}_{rank_count}_{thread_count}_{width}_{height}_{event_density}_{ring_size}_{time_to_run}_{small_payload}_{large_payload}_{large_event_fraction}_{imbalance_factor}_{component_size}"
-    sbatch_portion = f"sbatch -N {node_count} -o {output_file}.out"
+    sbatch_portion = f"sbatch -N {node_count} -n {thread_count} -o {output_file}.out"
     command = f"{sbatch_portion} {script_dir}/dispatch.sh {node_count} {rank_count} {thread_count} {width} {height} {event_density} {ring_size} {time_to_run} {small_payload} {large_payload} {large_event_fraction} {imbalance_factor} {component_size} {output_file}"
     print(command)
     if not args.dry_run:
